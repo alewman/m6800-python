@@ -1,5 +1,8 @@
 # m6800-python
 
+> **Lineage:** **m6800-python** → (m6800-rust, not built) · fixes start in m6800-python and flow
+> down by merges · [family charter](https://github.com/alewman/emulator-lineage/blob/main/docs/charter.md)
+
 [![CI](https://github.com/alewman/m6800-python/actions/workflows/ci.yml/badge.svg)](https://github.com/alewman/m6800-python/actions/workflows/ci.yml)
 [![Oracles](https://github.com/alewman/m6800-python/actions/workflows/oracles.yml/badge.svg)](https://github.com/alewman/m6800-python/actions/workflows/oracles.yml)
 
@@ -111,7 +114,7 @@ and [docs/trace-schema.md](docs/trace-schema.md) the rest.
 
 `python -m pytest` runs rungs 1, 2 and 6 (2 only when the gitignored corpus
 has been generated); `python -m pytest -m slow` replays the MAME traces and
-the Williams board of rungs 3 and 4, where they have been recorded locally. Details, and every command: [docs/validation.md](docs/validation.md).
+the Williams board of rungs 3 and 4, where they have been recorded locally. Details, and every command: [docs/validation.md](docs/validation.md); every rung with its command, count and date: [docs/status.md](docs/status.md).
 
 ### Proving another core is this one
 

@@ -2,6 +2,7 @@
 
 | Page | What it is for |
 | --- | --- |
+| [status.md](status.md) | Every rung, its command, its count, and the commit and date it was measured |
 | [start-here.md](start-here.md) | The 6800 primer: sources, the family and what is out of scope, registers and CC, the six addressing modes, the complete instruction table with 6800 *and* 6801/6803 cycle counts and flags, the 6801/6803 additions, DAA and the half-carry, the vector table, the stack frame, interrupt entry rules, `WAI`, and the embedding contract |
 | [timing.md](timing.md) | The cycle model; the 72 shared opcodes the 6801 runs faster and the three it runs slower; interrupt and reset costs measured from a real trace; where MAME's interrupt sampling is untrustworthy; and the host contract, worked out in full for the Williams arcade sound board (MC6808 at 894,886 Hz, one PIA), with a table of arcade clocks taken from MAME's drivers |
 | [undocumented-behavior.md](undocumented-behavior.md) | HCF (`$9D`, `$DD`) with Wheeler 1977 and the 2019 hardware measurement; `BRN` and `JSR`-direct, the 6801 instructions MAME allows on a 6800; the store-immediate family; the 53/31 illegal opcodes MAME merely logs; the undefined flags; `WAI`'s corner. Every claim tiered, `[unverified]` and `[MAME only]` marked |
@@ -13,6 +14,7 @@
 | [mame-oracle.md](mame-oracle.md) | MAME 0.285 headless tracing: the working command line, the Lua script, the register names, the gotchas confirmed and corrected, and three verified runs — Drag Race's MC6800, Robotron's MC6808 sound board (and how it was driven out of its self-loop), Knuckle Joe's MC6803 |
 | [conformance.md](conformance.md) | Manifests, the shared host, the reference traces and the differ: how another core proves it is this one |
 | [api-stability.md](api-stability.md) | What the public API promises, what may still change (the `[unverified]` cycle counts), and the versioning policy |
+| [handoff-polish.md](handoff-polish.md) | Historical (every item done; state as of 2026-09-18). The polish brief written after the 2026-09-18 review against z80-python: eight items in order (reset/trap nits and VMA note, package hygiene, CI, the conformance kit, a certified n6800 bus-order fixture, benchmarks; a 6803 timer host and a functional test program as stretch), each with an acceptance test |
 | [handoff-brief.md](handoff-brief.md) | The brief a build session starts from: context, task, seven milestones each with an acceptance test in oracle-tier order, constraints, open questions, what done looks like |
 
 Scripts these pages refer to:
