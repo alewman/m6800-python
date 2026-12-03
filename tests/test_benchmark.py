@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Tests for the reproducible MC6800 benchmark harness."""
 
 import json

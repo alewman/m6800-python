@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Public MC6800 and MC6801/6803 CPU classes.
 
 The host owns memory and every device: it passes ``read_byte(address)`` and

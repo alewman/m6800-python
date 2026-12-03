@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The opcode map: which handler, addressing mode and cycle count each opcode has.
 
 ``OPCODES`` below is the whole documented instruction set of both parts, one

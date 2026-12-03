@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """capture_state() / restore_state(): complete, side-effect-free, deterministic."""
 
 from __future__ import annotations

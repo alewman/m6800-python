@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # What CI can run: the manual-derived tests (rung 1) and the tooling tests,
 # which need nothing external. The oracle rungs need MAME 0.285, its ROM sets
 # and a generated corpus, so they run locally and are recorded in

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Replay a MAME 0.285 boot trace of real arcade code through the core.
 
     python scripts/replay_trace.py dragrace [--trace mame-work/dragrace/error.log]

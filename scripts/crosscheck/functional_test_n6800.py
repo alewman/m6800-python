@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Check every instruction boundary validation/functional_test(_6801).asm visits
 against n6800, in one batch -- not by chaining n6800 through the program itself.
 

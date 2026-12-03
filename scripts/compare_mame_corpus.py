@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Replay the MAME single-step corpus through the core and report every difference.
 
     python scripts/compare_mame_corpus.py [--part 6800|6803] [--limit N] [--show 3]

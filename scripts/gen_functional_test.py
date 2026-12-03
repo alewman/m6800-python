@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Generate validation/functional_test.asm and validation/functional_test_6801.asm.
 
 docs/handoff-polish.md's stretch item 8 asks for a self-checking MC6800
@@ -859,7 +860,8 @@ def generate_6801() -> Writer:
     return w
 
 
-HEADER = """; {filename} -- a self-checking MC6800{part_note} test.
+HEADER = """; SPDX-License-Identifier: MIT
+; {filename} -- a self-checking MC6800{part_note} test.
 ;
 ; Copyright (c) 2026 the m6800-python contributors.
 ;

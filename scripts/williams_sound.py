@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Milestone 4: a Williams sound board built on the core, against MAME 0.285.
 
     python scripts/williams_sound.py [--capture mame-work/williams/robotron.capture]

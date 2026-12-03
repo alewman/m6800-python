@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Fetch the pinned Motorola reference scans this project's documents cite.
 
 These are the **datasheet-tier** sources: under this project's oracle-tier rule

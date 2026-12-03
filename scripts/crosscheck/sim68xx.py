@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Rung 5: three-way diff of the core, MAME 0.285 and sim68xx on the MC6800 corpus.
 
     python scripts/crosscheck/sim68xx.py [--limit N] [--show 2]

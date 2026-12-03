@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Accumulator loads, stores and register transfers.
 
 Loads *and stores* set N and Z from the value moved and clear V; C is never

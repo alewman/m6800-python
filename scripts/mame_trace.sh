@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
 # m6800-python: produce a MAME 0.285 instruction trace of a 6800-family CPU.
 #
 #   scripts/mame_trace.sh [game] [seconds] [tag] [workdir]

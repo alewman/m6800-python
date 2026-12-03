@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Side-effect-free structured disassembly for the 6800 family.
 
 The decode table is built from the same opcode map the core executes

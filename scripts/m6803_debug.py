@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Step through esclwrld's MC6803 in the debugger, its on-chip timer and all.
 
     python scripts/m6803_debug.py

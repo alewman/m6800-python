@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Reproducible microbenchmarks for the pure-Python MC6800 instruction core.
 
 Modelled on z80-python's `benchmarks/z80_core_benchmark.py`: a flat-memory

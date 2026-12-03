@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Arithmetic, logic, test and condition-code instructions.
 
 Each flag rule below is the one printed on the instruction's page of M68PRM

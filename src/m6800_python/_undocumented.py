@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """What the core does with opcodes Motorola does not assign.
 
 Three policies, chosen per CPU with ``undocumented=``:

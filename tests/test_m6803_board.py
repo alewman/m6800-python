@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The MC6801/6803 on-chip timer (scripts/m6803_board.py's ``Timer``).
 
 Fast, no trace needed: every rule here is M6801RM's documented register

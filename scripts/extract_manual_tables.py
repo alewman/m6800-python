@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Extract the per-instruction tables from the Motorola manuals' Appendix A.
 
 M68PRM (the MC6800 programming reference) and M6801RM (the MC6801/6803

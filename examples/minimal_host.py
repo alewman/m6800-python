@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The smallest useful host: flat RAM, a program, and a look at it running."""
 
 from m6800_python import M6800, DebugSession, disassemble_range

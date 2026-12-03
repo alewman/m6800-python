@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Step through the Robotron sound board in the debugger, PIA and all.
 
     python scripts/williams_debug.py                  # with MAME's captured commands

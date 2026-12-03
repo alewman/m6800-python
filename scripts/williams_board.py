@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The Williams sound board as a host for the core: CPU, RAM, ROM and PIA.
 
 The sound board of Defender, Stargate, Robotron, Joust and their relatives

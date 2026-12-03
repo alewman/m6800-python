@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Traces: JSON Lines round trips and divergence finding."""
 
 from __future__ import annotations

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """scripts/asm6800.py: the small two-pass assembler written for item 8's
 functional test, since no system assembler (asl, vasm6800_std, a68) was found
 on this machine. Exercises the syntax validation/functional_test.asm uses:

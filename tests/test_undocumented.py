@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The three policies for unassigned opcodes: strict, measured, mame.
 
 HCF is measured on silicon (Wheeler 1977; Doc TB 2019) as far as "it halts

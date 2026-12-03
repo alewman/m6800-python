@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Rungs 3 and 4 under pytest: real code replayed against MAME 0.285 traces.
 
 Each test is skipped unless its trace or capture exists locally (they are made

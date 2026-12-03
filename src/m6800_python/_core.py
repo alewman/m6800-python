@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """CPU state, fetch, effective-address and stack helpers.
 
 Everything here is shared by the MC6800 and the MC6801/6803.  Sources are cited

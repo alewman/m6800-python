@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The disassembler against MAME 0.285's own, over every traced instruction.
 
 Each game's ``mame-work/GAME/GAME.trace`` (written by scripts/mame_trace.sh) is

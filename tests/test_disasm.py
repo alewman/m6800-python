@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The disassembler: format, side-effect freedom, and agreement with the core."""
 
 from __future__ import annotations

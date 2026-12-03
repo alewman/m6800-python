@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Milestone 2: the generated MAME 0.285 single-step corpus (emulator-derived).
 
 Skipped unless the corpus exists locally (``python scripts/mame_corpus.py

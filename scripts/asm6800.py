@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """A small two-pass MC6800/6801/6803 assembler, for validation/functional_test.asm.
 
 No system assembler was found on this machine (``asl``, ``vasm6800_std``,

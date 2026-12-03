@@ -1,3 +1,4 @@
+; SPDX-License-Identifier: MIT
 ; validation/functional_test_6801.asm -- a self-checking MC6800/MC6801/MC6803-only extension test.
 ;
 ; Copyright (c) 2026 the m6800-python contributors.

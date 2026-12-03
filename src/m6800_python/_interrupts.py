@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Interrupt instructions, interrupt entry and reset.
 
 The seven-byte frame, the vectors and the costs are documented in

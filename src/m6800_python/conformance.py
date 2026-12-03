@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Conformance kit: run a manifest on the reference core, or diff a foreign trace against it.
 
 A **manifest** is a small JSON document that fully determines a run: which part

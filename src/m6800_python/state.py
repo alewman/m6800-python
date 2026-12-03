@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Immutable values for capturing and restoring 6800-family processor state."""
 
 from dataclasses import dataclass

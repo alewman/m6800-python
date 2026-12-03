@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Load a program and step through it: ``python -m m6800_python``.
 
     python -m m6800_python --load program.bin@1000 --pc 1000

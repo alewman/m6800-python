@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """DebugSession: boundary prediction, stops, history, access tracking."""
 
 from __future__ import annotations

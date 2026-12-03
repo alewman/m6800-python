@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """A readable, pure-Python Motorola MC6800 and MC6801/6803 instruction core."""
 
 from m6800_python._core import C, H, I, N, V, Z

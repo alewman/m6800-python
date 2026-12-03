@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Generate a single-step test corpus from MAME 0.285's MC6800/MC6803 core.
 
 No 6800-family test corpus exists anywhere (docs/validation.md), so this makes

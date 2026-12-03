@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Shared test fixtures: a 64 KiB bus that records every access."""
 
 from __future__ import annotations

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """CommandDebugger: each command's output, errors, and the interactive loop."""
 
 from __future__ import annotations

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Shift and rotate instructions.
 
 All of them share one flag rule (M68PRM pp. A-7, A-8, A-48, A-54, A-55): N and

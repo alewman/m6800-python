@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # The oracle gate CI can run: the generated MAME 0.285 single-step corpus
 # (rung 2, emulator-derived). It builds MAME's own 6800 handlers from the
 # hash-pinned sources and compares 256,000 cases per part, so it needs g++ and

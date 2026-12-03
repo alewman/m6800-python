@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Fetch MAME's 6800 CPU core source at the pinned release, with hashes.
 
 Every trace in docs/mame-oracle.md was taken with MAME **0.285**, so 0.285 is

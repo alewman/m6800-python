@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Arithmetic, logic and shift semantics against the manuals' Boolean formulae.
 
 The expected flags here are computed bit by bit from the "Boolean Formulae for

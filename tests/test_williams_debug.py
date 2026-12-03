@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The Williams sound board under the debugger (scripts/williams_debug.py).
 
 Skipped unless Robotron's ROM is present (it is copyrighted and never

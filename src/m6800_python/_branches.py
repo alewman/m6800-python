@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Branches, jumps, subroutine calls and NOP.
 
 A branch is always two bytes, the second a signed offset from the address of

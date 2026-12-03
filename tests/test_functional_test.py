@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """validation/functional_test.asm and functional_test_6801.asm: the
 self-checking functional test program from docs/handoff-polish.md's item 8.
 

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Rung 5: the core against Robert Baruch's n6800 RTL model, on the MC6800 corpus.
 
     python scripts/crosscheck/n6800.py [--limit N] [--show 2]

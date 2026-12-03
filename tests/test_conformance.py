@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The conformance kit: manifests, the shared host, reference traces, and the differ."""
 
 from __future__ import annotations

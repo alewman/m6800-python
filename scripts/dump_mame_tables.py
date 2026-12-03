@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Print MAME's view of the 6800/6801 instruction table, as a detector.
 
 The table in docs/start-here.md is generated from the Motorola manuals by

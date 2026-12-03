@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Portable command debugger: a thin text frontend over :class:`DebugSession`.
 
 ``CommandDebugger.execute(line)`` runs one command and returns printable lines;

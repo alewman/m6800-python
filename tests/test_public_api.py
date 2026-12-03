@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The package's public surface: everything in __all__ imports and is documented."""
 
 from __future__ import annotations

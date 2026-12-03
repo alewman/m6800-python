@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """An MC6803 board whose on-chip timer raises ``irq2`` itself, against MAME.
 
     python scripts/m6803_board.py [--trace mame-work/esclwrld/error.log]

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Every documented opcode against the manuals' Appendix A, for both parts.
 
 tests/datasheet.py is the per-opcode table extracted from M68PRM (MC6800) and

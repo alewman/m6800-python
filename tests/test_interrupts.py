@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """SWI, WAI, RTI, interrupt entry, the CLI/TAP delay and reset.
 
 Sources: M68PRM pp. A-56 (RTI), A-67/A-68 (SWI and its worked example), A-76

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Push and pull instructions.
 
 SP points at the next free byte: a push writes at SP and then decrements it, a

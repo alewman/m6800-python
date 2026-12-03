@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """CPX: the one documented flag rule that differs between the parts.
 
 MC6800 (M68PRM p. A-33): two byte compares.  Z = both byte results zero;

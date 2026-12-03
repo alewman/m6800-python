@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """DAA over all 256 A values x H x C (M68PRM pp. A-34, A-35; M6801RM p. A-40).
 
 The manual defines DAA by a nine-row table over (C, upper nibble, H, lower

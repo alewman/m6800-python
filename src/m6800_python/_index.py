@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Index-register and stack-pointer instructions.
 
 X and SP are the two 16-bit registers besides PC.  Loads and stores of them set
