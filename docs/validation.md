@@ -350,8 +350,9 @@ Robotron trace, which is simpler and times each command exactly.
 MC6800 corpus's documented-opcode cases, 1,000 per opcode, from the same
 states as the core:
 
-- `python scripts/crosscheck/sim68xx.py` (sim68xx `d49c99a`, built in the
-  gitignored `third_party/`; registers and memory, not cycles):
+- `python scripts/crosscheck/sim68xx.py` (sim68xx `d49c99a`, built then in the
+  gitignored `third_party/`, since 2026-12-03 under `$EMU_TOOLS_GPL2/tools/sim68xx/`;
+  registers and memory, not cycles):
   **195,617 of 197,000 cases agree three ways** (core, MAME, sim68xx). In all
   2,622 differences the core and MAME agree and sim68xx is the odd one out, and
   the manuals side with the core each time: sim68xx's `CPX` takes N and V from

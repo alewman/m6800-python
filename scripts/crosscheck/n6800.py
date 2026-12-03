@@ -11,14 +11,17 @@ bus cycles were written from Motorola's cycle-by-cycle tables (MCSDD Table 8),
 so on timing they are a second reading of the datasheet, not a measurement.
 Running n6800 needs Python 3.9 and amaranth 0.3, and the single-step harness
 ``n6800_harness.py``, a GPL tool kept outside this repository (at
-``$EMU_TOOLS_GPL/tools/m6800-python/n6800_harness.py``; docs/provenance.md); none of it
-is committed:
+``$EMU_TOOLS_GPL/tools/m6800-python/n6800_harness.py``; docs/provenance.md).  This MIT
+repository never fetches or keeps n6800's source (2026-12-03): the checkout and its venv
+live beside the harness in emu-tools-gpl, in that tool folder's git-ignored ``upstream/``
+and ``build/`` (emu-tools docs/contract.md section 5):
 
-    git clone https://github.com/RobertBaruch/n6800 third_party/n6800
-    git -C third_party/n6800 checkout f117162866c14dff0d0f23e22f48fdd5f9ace923
+    T=$EMU_TOOLS_GPL/tools/m6800-python
+    git clone https://github.com/RobertBaruch/n6800 $T/upstream/n6800
+    git -C $T/upstream/n6800 checkout f117162866c14dff0d0f23e22f48fdd5f9ace923
     uv python install 3.9      # any CPython 3.9
-    python3.9 -m venv third_party/n6800-venv
-    third_party/n6800-venv/bin/pip install amaranth==0.3 'markupsafe<2.1'
+    python3.9 -m venv $T/build/n6800-venv
+    $T/build/n6800-venv/bin/pip install amaranth==0.3 'markupsafe<2.1'
 
 For every documented-opcode case of tests/vectors/m6800 the core and n6800 run
 from the same state, and this compares registers, final memory, the cycle
@@ -48,24 +51,36 @@ from datasheet import DATASHEET  # noqa: E402
 
 from m6800_python import M6800  # noqa: E402
 
-N6800 = ROOT / "third_party" / "n6800"
-PYTHON = ROOT / "third_party" / "n6800-venv" / "bin" / "python"
 #: The harness imports and subclasses n6800 (GPL-3.0), so it is a GPL tool kept outside this
 #: repository (docs/provenance.md), at its fixed path under EMU_TOOLS_GPL (one variable per
-#: tool repository, emu-tools docs/contract.md section 5).
+#: tool repository, emu-tools docs/contract.md section 5). n6800's checkout and its venv sit
+#: in the same tool folder (git-ignored there), never in this MIT repository (2026-12-03).
+GPL_TOOLS = Path(os.environ.get("EMU_TOOLS_GPL") or ".")
 HARNESS_PATH = "tools/m6800-python/n6800_harness.py"
-HARNESS = Path(os.environ.get("EMU_TOOLS_GPL") or ".") / HARNESS_PATH
+N6800_PATH = "tools/m6800-python/upstream/n6800"
+PYTHON_PATH = "tools/m6800-python/build/n6800-venv/bin/python"
+HARNESS = GPL_TOOLS / HARNESS_PATH
+N6800 = GPL_TOOLS / N6800_PATH
+PYTHON = GPL_TOOLS / PYTHON_PATH
 
 
 def require_harness() -> None:
-    """Exit with status 3 (a missing input) unless EMU_TOOLS_GPL holds the harness."""
-    if not os.environ.get("EMU_TOOLS_GPL") or not HARNESS.exists():
+    """Exit with status 3 (a missing input) unless EMU_TOOLS_GPL holds the harness, n6800
+    and its venv."""
+    if not os.environ.get("EMU_TOOLS_GPL"):
         print(
-            "n6800_harness.py is a GPL tool kept outside this repository: set EMU_TOOLS_GPL "
-            f"(expects $EMU_TOOLS_GPL/{HARNESS_PATH})",
+            "n6800 and n6800_harness.py are GPL tools kept outside this repository: set "
+            f"EMU_TOOLS_GPL (expects $EMU_TOOLS_GPL/{HARNESS_PATH})",
             file=sys.stderr,
         )
         sys.exit(3)
+    for path, relative in ((HARNESS, HARNESS_PATH), (N6800, N6800_PATH), (PYTHON, PYTHON_PATH)):
+        if not path.exists():
+            print(
+                f"$EMU_TOOLS_GPL/{relative} missing; see this script's docstring",
+                file=sys.stderr,
+            )
+            sys.exit(3)
 
 
 VECTORS = ROOT / "tests" / "vectors" / "m6800"
@@ -198,9 +213,8 @@ def main() -> None:
     parser.add_argument("--limit", type=int, help="cases per opcode (default: all 1,000)")
     parser.add_argument("--show", type=int, default=1)
     args = parser.parse_args()
-    for needed in (VECTORS, N6800, PYTHON):
-        if not needed.exists():
-            sys.exit(f"{needed} missing; see this script's docstring")
+    if not VECTORS.exists():
+        sys.exit(f"{VECTORS} missing; see this script's docstring")
     require_harness()
     sys.exit(compare(args.limit, args.show))
 

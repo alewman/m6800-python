@@ -57,6 +57,22 @@ those paths with `$MAME_ROMPATH` and `~/mame-master` in every commit (and in
 owner's full name, once in the author fields of 13 commits and in two taggers, to the handle
 `alewman`. Commit hashes older than the rewrite changed with it.
 
+## n6800 and sim68xx trees moved out (2026-12-03, licence cleanup wave 2)
+
+Aubrey approved the licence cleanup on 2026-12-03. An MIT repository never fetches, keeps or
+builds closed-box source (CLAUDE.md). The git-ignored `third_party/` held n6800's checkout
+(GPL-3.0 RTL), its Python 3.9 venv, sim68xx's checkout and build (GPL-2.0-only by the
+no-grant rule) and the harness binary linked from it. All four moved, unopened, to
+`/data/backup/licence-moveout-2026-12-03/m6800-python/third_party/`. Nothing there was ever
+tracked. The rung 5 drivers (`scripts/crosscheck/n6800.py`, `functional_test_n6800.py`,
+`sim68xx.py`) now find n6800 and its venv under `$EMU_TOOLS_GPL/tools/m6800-python/`
+(`upstream/n6800`, `build/n6800-venv`, beside `n6800_harness.py`; n6800 is GPL-3.0, so it
+belongs with the GPL-3.0-or-later tools), and sim68xx and the built harness under
+`$EMU_TOOLS_GPL2/tools/sim68xx/` (`upstream/sim68xx`, `build/sim68xx-harness`). n6800.py's
+docstring gives the recipe there instead of a clone into `third_party/`. Without the
+variables or the checkouts the drivers exit with status 3 and a message naming the variable
+and the path. Rung 5 was not rerun for the move; its recorded results stand as before.
+
 ## Owed
 
 - SPDX headers: 0 of 70 source files.

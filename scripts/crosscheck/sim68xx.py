@@ -5,16 +5,19 @@
 
 sim68xx (Arne Riiber 1994-2004, Felix Erckenbrecht 2011;
 https://github.com/dg1yfe/sim68xx, GPL-2.0) is an independent C simulator of
-the 6800 family.  It is not committed here: clone and build it into
-third_party/ with
+the 6800 family.  This MIT repository never fetches, keeps or builds it (2026-12-03):
+clone and build it beside its harness in emu-tools-gpl2, in that tool folder's
+git-ignored ``upstream/`` (emu-tools docs/contract.md section 5):
 
-    git clone https://github.com/dg1yfe/sim68xx third_party/sim68xx
-    git -C third_party/sim68xx checkout d49c99a61e6437d84ec313b91511db23e02efb54
-    make -C third_party/sim68xx/src CFLAGS='-O2 -std=gnu89 -w'
+    T=$EMU_TOOLS_GPL2/tools/sim68xx
+    git clone https://github.com/dg1yfe/sim68xx $T/upstream/sim68xx
+    git -C $T/upstream/sim68xx checkout d49c99a61e6437d84ec313b91511db23e02efb54
+    make -C $T/upstream/sim68xx/src CFLAGS='-O2 -std=gnu89 -w'
 
-and this script links sim68xx_harness.c against its MC6800 objects.  The harness,
-linked with sim68xx, is a GPL tool and is kept outside this repository; it is found
-at ``$EMU_TOOLS_GPL2/tools/sim68xx/sim68xx_harness.c`` (docs/provenance.md).  Only the
+and this script links sim68xx_harness.c against its MC6800 objects into
+``$EMU_TOOLS_GPL2/tools/sim68xx/build/sim68xx-harness`` and runs that as a program.  The
+harness, linked with sim68xx, is a GPL-2.0-only tool kept outside this repository, at
+``$EMU_TOOLS_GPL2/tools/sim68xx/sim68xx_harness.c`` (docs/provenance.md).  Only the
 MC6800 is compared: sim68xx's 6801-family targets are the Hitachi HD6301/HD6303, whose cycle
 counts are Hitachi's.
 
@@ -47,14 +50,17 @@ from datasheet import DATASHEET  # noqa: E402
 
 from m6800_python import M6800  # noqa: E402
 
-SIM = ROOT / "third_party" / "sim68xx"
-HARNESS = ROOT / "third_party" / "sim68xx-harness"
 #: The C harness is a GPL tool kept outside this repository (docs/provenance.md). The
 #: sim68xx files it links are GPL-2.0-only, so it lives in emu-tools-gpl2, at its fixed
 #: path under EMU_TOOLS_GPL2 (one variable per tool repository, emu-tools
-#: docs/contract.md section 5).
+#: docs/contract.md section 5). sim68xx's checkout and the built harness sit in the same
+#: tool folder (git-ignored there), never in this MIT repository (2026-12-03).
+GPL2_TOOLS = Path(os.environ.get("EMU_TOOLS_GPL2") or ".")
 HARNESS_PATH = "tools/sim68xx/sim68xx_harness.c"
-HARNESS_C = Path(os.environ.get("EMU_TOOLS_GPL2") or ".") / HARNESS_PATH
+SIM_PATH = "tools/sim68xx/upstream/sim68xx"
+HARNESS_C = GPL2_TOOLS / HARNESS_PATH
+SIM = GPL2_TOOLS / SIM_PATH
+HARNESS = GPL2_TOOLS / "tools" / "sim68xx" / "build" / "sim68xx-harness"
 VECTORS = ROOT / "tests" / "vectors" / "m6800"
 FIELDS = ("pc", "s", "x", "a", "b", "cc", "cycles")
 COMPARED = ("pc", "s", "x", "a", "b", "cc", "ram")  # not cycles: see the docstring
@@ -62,15 +68,20 @@ COMPARED = ("pc", "s", "x", "a", "b", "cc", "ram")  # not cycles: see the docstr
 
 def build_harness() -> None:
     src = SIM / "src"
-    if not (src / "arch" / "m6800" / "opfunc.o").exists():
-        sys.exit(f"{SIM} is not built; see this script's docstring")
     if not os.environ.get("EMU_TOOLS_GPL2") or not HARNESS_C.exists():
         print(
-            "sim68xx_harness.c is a GPL-2.0-only tool kept outside this repository: set "
-            f"EMU_TOOLS_GPL2 (expects $EMU_TOOLS_GPL2/{HARNESS_PATH})",
+            "sim68xx and sim68xx_harness.c are GPL-2.0-only tools kept outside this "
+            f"repository: set EMU_TOOLS_GPL2 (expects $EMU_TOOLS_GPL2/{HARNESS_PATH})",
             file=sys.stderr,
         )
         sys.exit(3)
+    if not (src / "arch" / "m6800" / "opfunc.o").exists():
+        print(
+            f"$EMU_TOOLS_GPL2/{SIM_PATH} is not built; see this script's docstring",
+            file=sys.stderr,
+        )
+        sys.exit(3)
+    HARNESS.parent.mkdir(parents=True, exist_ok=True)
     names = "callstac command cpu io fileio memory reg opfunc optab instr ireg sci"
     objects = [f"arch/m6800/{name}.o" for name in names.split()]
     objects += [f"base/{name}.o" for name in ("error", "fprinthe", "symtab", "tty")]

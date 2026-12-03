@@ -50,13 +50,18 @@ from asm6800 import Assembler  # noqa: E402
 
 from m6800_python import M6800, M6803  # noqa: E402
 
-N6800 = ROOT / "third_party" / "n6800"
-PYTHON = ROOT / "third_party" / "n6800-venv" / "bin" / "python"
 #: The harness imports and subclasses n6800 (GPL-3.0), so it is a GPL tool kept outside this
 #: repository (docs/provenance.md), at its fixed path under EMU_TOOLS_GPL (one variable per
-#: tool repository, emu-tools docs/contract.md section 5).
+#: tool repository, emu-tools docs/contract.md section 5). n6800's checkout and its venv sit
+#: in the same tool folder (git-ignored there), never in this MIT repository (2026-12-03);
+#: scripts/crosscheck/n6800.py's docstring has the recipe.
+GPL_TOOLS = Path(os.environ.get("EMU_TOOLS_GPL") or ".")
 HARNESS_PATH = "tools/m6800-python/n6800_harness.py"
-HARNESS = Path(os.environ.get("EMU_TOOLS_GPL") or ".") / HARNESS_PATH
+N6800_PATH = "tools/m6800-python/upstream/n6800"
+PYTHON_PATH = "tools/m6800-python/build/n6800-venv/bin/python"
+HARNESS = GPL_TOOLS / HARNESS_PATH
+N6800 = GPL_TOOLS / N6800_PATH
+PYTHON = GPL_TOOLS / PYTHON_PATH
 
 PARTS = {"6800": M6800, "6803": M6803}
 
@@ -142,13 +147,20 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--part", default="6800", choices=sorted(PARTS))
     parser.add_argument("--max-steps", type=int, default=2000)
     args = parser.parse_args(argv)
-    if not os.environ.get("EMU_TOOLS_GPL") or not HARNESS.exists():
+    if not os.environ.get("EMU_TOOLS_GPL"):
         print(
-            "n6800_harness.py is a GPL tool kept outside this repository: set EMU_TOOLS_GPL "
-            f"(expects $EMU_TOOLS_GPL/{HARNESS_PATH})",
+            "n6800 and n6800_harness.py are GPL tools kept outside this repository: set "
+            f"EMU_TOOLS_GPL (expects $EMU_TOOLS_GPL/{HARNESS_PATH})",
             file=sys.stderr,
         )
         sys.exit(3)
+    for path, relative in ((HARNESS, HARNESS_PATH), (N6800, N6800_PATH), (PYTHON, PYTHON_PATH)):
+        if not path.exists():
+            print(
+                f"$EMU_TOOLS_GPL/{relative} missing; see scripts/crosscheck/n6800.py's docstring",
+                file=sys.stderr,
+            )
+            sys.exit(3)
 
     cases, afters, by_address, success_pc = trace(args.name, args.part, args.max_steps)
     final_pc = afters[-1]["pc"] if afters else None

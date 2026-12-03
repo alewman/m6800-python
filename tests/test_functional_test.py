@@ -9,7 +9,8 @@ SUCCESS with A = $AA on every part it claims to support. The sim68xx and
 n6800 crosschecks are standalone scripts, like every other rung 5 check in
 this project (scripts/crosscheck/sim68xx.py, scripts/crosscheck/n6800.py,
 scripts/crosscheck/functional_test_n6800.py) -- not wrapped here, since they
-need third_party/ built and take real time to run.
+need the GPL tools built under $EMU_TOOLS_GPL and $EMU_TOOLS_GPL2 and take real
+time to run.
 """
 
 from __future__ import annotations
