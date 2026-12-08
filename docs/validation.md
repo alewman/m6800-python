@@ -316,10 +316,11 @@ cycle total, and every interrupt entry.
 
 17,595,848 instructions in all. Drag Race executes one undocumented opcode,
 `$02` at `$1230`; it replays only because `undocumented="mame"` gives it
-MAME's behaviour. The MC6801 additions seen in real code: `MUL` (1,618 times,
-Escape from the Lost World), `SUBD` (122,676, Bubble Bobble's MCU), `ADDD`,
-`LDD`, `STD`, `PSHX`, `PULX`, `ABX`; only `LSRD` and `ASLD` occur in none of
-the traces. Escape from the Lost World also exercises the 6803's on-chip
+MAME's behaviour. The MC6801 additions seen in game code: `MUL` (1,618 times,
+Escape from the Lost World), `ADDD`, `LDD`, `STD`, `PSHX`, `PULX`, `ABX`. (A
+`SUBD` count from Bubble Bobble's MCU internal ROM was withdrawn on 2026-12-07:
+firmware is run and observed, never disassembled or read; that replay still
+agrees on registers, accesses and cycles.) Escape from the Lost World also exercises the 6803's on-chip
 timer interrupts through the core's `irq2` input.
 
 **Rung 6 — the undocumented set (tier: measured on silicon, 1977 and 2019).**

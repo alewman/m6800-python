@@ -7,7 +7,9 @@ ROM address in it, this decodes the same bytes -- from the game's zip, as
 scripts/replay_trace.py loads them -- and compares mnemonic and operands.
 MAME spells a few mnemonics its own way (``lda`` for LDAA, ``cmpx`` for CPX)
 and prints ``illegal`` for opcodes it does not decode; those are mapped.
-Skipped unless the traces exist locally; marked slow.
+Skipped unless the traces exist locally; marked slow.  Game code only: firmware
+(``bublbobl``'s MCU internal ROM) is never disassembled or read (Aubrey 2026-12-07),
+so it has no disassembly trace and is not compared.
 """
 
 from __future__ import annotations
@@ -40,7 +42,10 @@ MAME_NAMES = {
 LINE = re.compile(r"^([0-9A-F]{4}): (\S+)\s*(.*)$")
 
 
-@pytest.mark.parametrize("game", sorted(replay_trace.MACHINES))
+FIRMWARE = {"bublbobl"}
+
+
+@pytest.mark.parametrize("game", sorted(set(replay_trace.MACHINES) - FIRMWARE))
 def test_disassembly_matches_mame(game: str) -> None:
     trace = ROOT / "mame-work" / game / f"{game}.trace"
     if not trace.exists():

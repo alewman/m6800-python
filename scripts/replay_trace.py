@@ -107,8 +107,9 @@ MACHINES = {
     ),
     # taito/bublbobl.cpp: Bubble Bobble's protection MCU, an MC6801U4 running its
     # 4K internal ROM a78-01.17 at $F000; everything below is on-chip registers,
-    # RAM or the external bus, all logged.  It is the only trace here that runs
-    # SUBD in real code, over a hundred thousand times.
+    # RAM or the external bus, all logged.  The internal ROM is firmware, run and
+    # observed, never disassembled or read: scripts/mame_trace.sh keeps only the
+    # register log for it.
     "bublbobl": Machine(
         part="6803",
         tag=":mcu",

@@ -291,12 +291,16 @@ trace prints the exact recording command for each game it knows.
 
 "Agree" means: registers before every instruction (CC bits 7-6 excepted, the
 one explained difference, see [validation.md](validation.md)), every non-ROM
-read and every write in order, and the cycle total at every line. Every MC6801
-addition but `LSRD` and `ASLD` occurs in real code here: `MUL` 1,618 times in
-Escape from the Lost World (found by tracing candidate 6803 games and
-searching MAME's disassembly; Irem's and Seibu's sound drivers and the MC-10's
-Microsoft BASIC never execute it), `SUBD` 122,676 times in Bubble Bobble's MCU,
-and `ADDD`, `LDD`, `STD`, `PSHX`, `PULX` and `ABX` throughout.
+read and every write in order, and the cycle total at every line. In the game
+code here: `MUL` 1,618 times in Escape from the Lost World (found by tracing
+candidate 6803 games and searching MAME's disassembly of their game code; Irem's
+and Seibu's sound drivers never execute it), and `ADDD`, `LDD`, `STD`, `PSHX`,
+`PULX` and `ABX` throughout. Whether `SUBD` occurs in real code is no longer
+stated: the count once given came from Bubble Bobble's MCU internal ROM, and
+counts read from firmware (that ROM, the MC-10's) were withdrawn on 2026-12-07,
+since firmware is run and observed, never disassembled or read; their disassembly
+traces were moved out unopened and `scripts/mame_trace.sh` keeps only their
+register logs.
 `scripts/mame_trace.lua` also takes `M6800_TYPE="FRAME:TEXT"` to type on a
 home computer's keyboard, which is how the MC-10 was checked.
 
