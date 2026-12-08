@@ -14,17 +14,34 @@ Each file is checked against the SHA-256 recorded below, which is also printed
 in docs/validation.md.  A mismatch means bitsavers replaced the scan: do not
 silently update the hash, record the change.
 
-bitsavers answers 403 to a default urllib user agent, so one is set.
+bitsavers.org refuses automated clients, so each scan is fetched from the Wayback
+Machine's capture of its bitsavers URL (WAYBACK below); the Wayback CDX index,
+checked 2026-12-07, gives each capture the same SHA-1 digest as the pinned bytes.
+The original bitsavers URL is BASE + the document's path.
 """
 
 from __future__ import annotations
 
 import argparse
 import hashlib
+import time
 import urllib.request
 from pathlib import Path
 
-BASE = "https://www.bitsavers.org/components/motorola/"
+BASE = "https://www.bitsavers.org/components/motorola/"  # original URLs, not fetched
+#: Wayback capture of each document's bitsavers URL (copy host: archive.org).
+WAYBACK = {
+    "M68PRM": "20170925013342",
+    "MCSDD": "20190127065621",
+    "M6801RM": "20170925014544",
+    "APPS": "20170925013242",
+}
+
+
+def copy_url(name: str) -> str:
+    relative = DOCUMENTS[name][0]
+    return f"https://web.archive.org/web/{WAYBACK[name]}id_/http://bitsavers.org/components/motorola/{relative}"
+
 
 DOCUMENTS = {
     "M68PRM": (
@@ -53,7 +70,9 @@ PINNED_SHA256 = {
     "APPS": "d0131b26a2e353d86d5b719a9c57413fdeec3b521c9c24b136d64df8bd42234b",
 }
 
-USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) m6800-python/docs-fetch"
+# An honest, generic client name (no personal details); one request at a time, with a pause.
+USER_AGENT = "reference-fetch/1.0 (one-time pin of public documents)"
+PAUSE_SECONDS = 5
 
 
 def _sha256(path: Path) -> str:
@@ -65,10 +84,11 @@ def _sha256(path: Path) -> str:
 
 
 def fetch(name: str, dest: Path) -> Path:
-    relative, title = DOCUMENTS[name]
+    title = DOCUMENTS[name][1]
     target = dest / f"{name}.pdf"
     if not target.exists():
-        request = urllib.request.Request(BASE + relative, headers={"User-Agent": USER_AGENT})
+        time.sleep(PAUSE_SECONDS)
+        request = urllib.request.Request(copy_url(name), headers={"User-Agent": USER_AGENT})
         with urllib.request.urlopen(request) as response, target.open("wb") as handle:
             while chunk := response.read(1024 * 1024):
                 handle.write(chunk)
