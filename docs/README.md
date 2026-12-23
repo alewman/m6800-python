@@ -1,8 +1,12 @@
+<!-- SPDX-License-Identifier: MIT -->
 # Documents
 
 | Page | What it is for |
 | --- | --- |
-| [status.md](status.md) | Every rung, its command, its count, and the commit and date it was measured |
+| [status.md](status.md) | Every check, its command, its count, and the commit and date it was measured; what has not been rerun; what is owed |
+| [provenance.md](provenance.md) | Where each part came from, the licences, the audit's verdicts and what it still owes |
+| [parts-and-machines.md](parts-and-machines.md) | Which chips of the family are in scope, and the arcade, pinball and other boards they ran on, with MAME's driver lines (in the README until 2026-12-22) |
+| [hardware-owners.md](hardware-owners.md) | How to run the functional test on a real MC6800-family board and what to report (in the README until 2026-12-22) |
 | [start-here.md](start-here.md) | The 6800 primer: sources, the family and what is out of scope, registers and CC, the six addressing modes, the complete instruction table with 6800 *and* 6801/6803 cycle counts and flags, the 6801/6803 additions, DAA and the half-carry, the vector table, the stack frame, interrupt entry rules, `WAI`, and the embedding contract |
 | [timing.md](timing.md) | The cycle model; the 72 shared opcodes the 6801 runs faster and the three it runs slower; interrupt and reset costs measured from a real trace; where MAME's interrupt sampling is untrustworthy; and the host contract, worked out in full for the Williams arcade sound board (MC6808 at 894,886 Hz, one PIA), with a table of arcade clocks taken from MAME's drivers |
 | [undocumented-behavior.md](undocumented-behavior.md) | HCF (`$9D`, `$DD`) with Wheeler 1977 and the 2019 hardware measurement; `BRN` and `JSR`-direct, the 6801 instructions MAME allows on a 6800; the store-immediate family; the 53/31 illegal opcodes MAME merely logs; the undefined flags; `WAI`'s corner. Every claim tiered, `[unverified]` and `[MAME only]` marked |
@@ -15,7 +19,8 @@
 | [conformance.md](conformance.md) | Manifests, the shared host, the reference traces and the differ: how another core proves it is this one |
 | [api-stability.md](api-stability.md) | What the public API promises, what may still change (the `[unverified]` cycle counts), and the versioning policy |
 | [handoff-polish.md](handoff-polish.md) | Historical (every item done; state as of 2026-09-18). The polish brief written after the 2026-09-18 review against z80-python: eight items in order (reset/trap nits and VMA note, package hygiene, CI, the conformance kit, a certified n6800 bus-order fixture, benchmarks; a 6803 timer host and a functional test program as stretch), each with an acceptance test |
-| [handoff-brief.md](handoff-brief.md) | The brief a build session starts from: context, task, seven milestones each with an acceptance test in oracle-tier order, constraints, open questions, what done looks like |
+| [handoff-brief.md](handoff-brief.md) | Historical (written 2026-09-12, before the core existed). The brief the build session started from: context, task, seven milestones each with an acceptance test in oracle-tier order, constraints, open questions, what done looks like |
+| [readme-2026-10.md](readme-2026-10.md) | Historical. The README's sections as they stood from 2026-10-07 to 2026-12-22: the status banner, the debugger transcripts, the rung table, the speed table, the 6803 host, the oracle paragraph, CI coverage, the script list and "what this repository has not done" |
 
 Scripts these pages refer to:
 
