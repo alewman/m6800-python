@@ -1,28 +1,85 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Status
 
-Every rung, its command, its count, and the commit and date it was measured (charter
-methodology, "Documents"). Tier: `x-python`, the reference Motorola MC6800 / MC6801 / MC6803
-core. The numbers are taken from [validation.md](validation.md) ("The record so far") and the
-README as they stand; this file re-measures nothing except the quick suite (the "today" row).
+Every check, its command, its count, and the commit and date it was measured (charter
+methodology, "Documents"). This is the Python specification of the Motorola MC6800 / MC6801 /
+MC6803 core; no Rust version exists. What each check compares, and what it cannot see, is in
+[validation.md](validation.md).
 
-**The commits.** The record is dated 2026-09-18 and names no commit; `git diff v0.2.0 HEAD -- src`
-is empty, so the core main has today is the core released as v0.2.0 (`3eec0b4`, 2026-10-07).
-The judge is the Motorola manuals (DOC); MAME, sim68xx and n6800 are emulators, tier
-emulator-derived (detectors); the undocumented set rests on two published silicon measurements
-(1977, 2019). Nothing here was verified against silicon by this project.
+**The commits.** `main` is `f25d562` (2026-12-07). The release is v0.2.0 (`3eec0b4`,
+2026-10-07). `git diff v0.2.0 f25d562 -- src` is 19 added lines, one SPDX licence header in each
+of the 19 files and nothing else, so the core on `main` is the core released as v0.2.0. Since
+the release, `tests/` and `scripts/` changed by licence headers, by where the two GPL harnesses
+are found (`$EMU_TOOLS_GPL`, `$EMU_TOOLS_GPL2`), by the manuals' fetch addresses, and by the
+firmware rule of 2026-12-07 (Bubble Bobble's protection chip is replayed but its ROM is no
+longer disassembled).
 
-## Rungs
+**Who judges.** The judge is the Motorola manuals (DOC). MAME 0.285, sim68xx and n6800 are
+emulators: they detect disagreement and decide nothing. The undocumented set rests on two
+published measurements of real chips (1977, 2019). Nothing here was checked against a real chip
+by this project.
 
-| Rung | Command | Count | Commit, date |
+## Checks
+
+The rows marked 2026-12-22 were rerun for this document on CPython 3.14.4, on a shared Linux
+machine, from a clean copy of `f25d562` in a new virtual environment, with the corpus, the
+traces and the ROM sets recorded earlier.
+
+| Check | Command | Count | Commit, date |
 | --- | --- | --- | --- |
-| Quick suite, today | `pytest -q` | 1,028 passed, 13 deselected (slow); CPython 3.14.4 | `bd15987` (the SPDX headers), 2026-12-02 |
-| 0. Read the manuals | `scripts/extract_manual_tables.py` | 197 + 220 opcodes extracted from Appendix A | 2026-09-18 (record) |
-| 1. Per-opcode tests from the manuals (DOC) | `pytest -q` | 847 core tests (911 with the tooling): cycles, length and stated flags of every opcode; `*` flags against the Boolean formulae; all 1,024 `DAA` inputs | 2026-09-18 (record); in the quick suite since |
-| 2. Generated MAME 0.285 single-step corpus | `scripts/mame_corpus.py generate`; `scripts/compare_mame_corpus.py` | 512,000 cases: 508,974 exact, 3,026 explained (CC bits 7-6 after `TAP`/`RTI`, the core follows the manual), 0 unexplained | 2026-09-18 (record); weekly in the Oracles workflow |
-| 3. Real code replayed against MAME, five games | `scripts/replay_trace.py GAME`; `pytest -m slow` | 17.6 million instructions; every register, bus access, cycle total and interrupt entry agrees | 2026-09-18 (record); not re-measured since |
-| 4. Williams sound board (Robotron) on the core | `scripts/williams_sound.py` | 199,423 PIA writes and 199,418 DAC bytes identical to MAME's, within 3 cycles | 2026-09-18 (record); not re-measured since |
-| 5. Independent emulators (closed boxes: `$EMU_TOOLS_GPL2`, `$EMU_TOOLS_GPL`) | `scripts/crosscheck/sim68xx.py`; `scripts/crosscheck/n6800.py` | sim68xx: 195,617 of 197,000 agree three ways (the rest sim68xx alone off); n6800: 173 of 197 opcodes agree on every case; each difference settled by the manual in the core's favour | 2026-09-18 (record); not re-measured since |
-| 6. The undocumented set (two silicon measurements) | `pytest -q` | HCF family halts; Wheeler's `$14` and store-immediates and Doc TB's `$15` under `undocumented="measured"` | in the quick suite |
-| A real MC6803 host: the on-chip timer raising its own interrupts (Escape from the Lost World) | `pytest -m slow` (`test_m6803_board_matches_mame`) | full agreement with MAME 0.285, all 6,241 output-compare interrupts | v0.2.0 (`3eec0b4`), 2026-10-07; not re-measured since |
-| The self-checking functional test | `pytest tests/test_functional_test.py` | reaches `DONE` with A = `$AA` on M6800 and M6803 (the 6801 extension on M6803); sources assemble to the committed binaries | in the quick suite |
+| Quick suite, no corpus | `python -m pytest -q` | 1,026 passed, 2 skipped (the corpus tests), 12 deselected (slow); 12 s | `f25d562`, 2026-12-22 |
+| Quick suite, corpus generated | `python -m pytest -q` | 1,028 passed, 12 deselected; 33 s | `f25d562`, 2026-12-22 |
+| Linters | `python -m ruff check .`; `python -m ruff format --check .` | clean; 84 files formatted | `f25d562`, 2026-12-22 |
+| 0. Read the manuals | `scripts/extract_manual_tables.py` | 197 + 220 opcodes extracted from Appendix A | 2026-09-18 (validation.md's record; no commit named) |
+| 1. Per-opcode tests from the manuals (DOC) | `python -m pytest -q` | in the quick suite: cycles, length and stated flags of every opcode; `*` flags against the Boolean formulae; all 1,024 `DAA` inputs. The record's own count was 847 tests on 2026-09-18 | `f25d562`, 2026-12-22 |
+| 2. Generated MAME 0.285 single-step corpus | `scripts/mame_corpus.py generate`; `scripts/compare_mame_corpus.py` | 512,000 cases: 508,974 exact (MC6800 254,507, MC6803 254,467), 3,026 explained (CC bits 7-6 after `TAP`/`RTI`, the core follows the manual), 0 unexplained; 10 s | `f25d562`, 2026-12-22, on the corpus generated 2026-09-18; the Oracles workflow regenerates it weekly, last green 2026-12-21 |
+| 3. Real code replayed against MAME, five programs | `scripts/replay_trace.py GAME`; `python -m pytest -m slow tests/test_replays.py` | 5 of 5 replays pass: every register, bus access, cycle total and interrupt entry agrees. The instruction counts (17,595,848 in all) are validation.md's; `dragrace` printed its 368,675 again | `f25d562`, 2026-12-22 |
+| 4. Williams sound board (Robotron) on the core | `scripts/williams_sound.py`; `test_williams_board_matches_mame` | passes ("every PIA write agrees"); the counts, 199,423 PIA writes and 199,418 DAC bytes within 3 cycles, are validation.md's | `f25d562`, 2026-12-22 |
+| The same board through the debugger | `python -m pytest -m slow tests/test_williams_debug.py` | 1 passed | `f25d562`, 2026-12-22 |
+| The disassembler against MAME's, game code only | `python -m pytest -m slow tests/test_disasm_mame.py` | 4 of 4 games; 3,773 distinct instructions (Drag Race 820, Escape from the Lost World 1,952, Kid Niki 569, Knuckle Joe 432), counted for this document | `f25d562`, 2026-12-22 |
+| 5. Independent emulators (closed boxes: `$EMU_TOOLS_GPL2`, `$EMU_TOOLS_GPL`) | `scripts/crosscheck/sim68xx.py`; `scripts/crosscheck/n6800.py` | sim68xx: 195,617 of 197,000 agree three ways (the rest sim68xx alone off); n6800: 173,527 of 197,000, 173 of 197 opcodes on every case; each difference settled by the manual in the core's favour | 2026-09-18 (record; no commit named); not rerun since |
+| 6. The undocumented set (two measurements of real chips) | `python -m pytest -q` | in the quick suite: the HCF family halts; Wheeler's `$14` and store-immediates and Doc TB's `$15` under `undocumented="measured"` | `f25d562`, 2026-12-22 |
+| A real MC6803 host: the on-chip timer raising its own interrupts (Escape from the Lost World) | `python -m pytest -m slow` (`test_m6803_board_matches_mame`) | passes; 2,271,980 instructions and all 6,241 output-compare interrupts are validation.md's counts of 2026-10-07 | `f25d562`, 2026-12-22 |
+| The self-checking functional test, on the core | `python -m pytest tests/test_functional_test.py` | in the quick suite: reaches `DONE` with A = `$AA` on M6800 and M6803 (the 6801 extension on M6803); the sources assemble to the committed binaries | `f25d562`, 2026-12-22 |
+| The functional test on sim68xx and n6800 | `scripts/crosscheck/functional_test_n6800.py` (n6800) | passes on sim68xx; n6800 agrees on 949 of 959 instruction boundaries, the 10 others its `TSX`/`TXS` difference | 2026-10-07 (validation.md); not rerun since |
+| Speed | `python benchmarks/m6800_core_benchmark.py` | 3.0 to 4.5 million instructions a second on CPython 3.14.4, 45 to 82 million on PyPy 3.11.15, by workload | 2026-10-07 (validation.md, "Speed"), a shared machine at load 5; not rerun |
+
+## What has not been rerun, and why that matters
+
+- **Rung 5 predates two fixes to the core.** It was recorded on 2026-09-18. On 2026-10-04,
+  `33184d1` changed `reset()` (it forgets the opcode history) and what `step()` leaves behind
+  when an unassigned opcode raises. Neither touches what a documented instruction does from a
+  given state, which is all rung 5 compares, but that is an argument, not a run. Rerunning needs
+  the two GPL tool repositories and a Python 3.9 environment.
+- **Rungs 2, 3 and 4 were rerun after those fixes**, on 2026-10-04 (`33184d1`'s commit message:
+  12 replays and the Williams board pass; the corpus comparison reproduces validation.md's
+  numbers) and again on 2026-12-22 (above).
+- **The replays use traces recorded on 2026-09-18** from MAME 0.285; MAME was not run again.
+- **No run with faults put in on purpose exists.** Nothing here measures which wrong cores the
+  tests would let through. Two fixes (`33184d1`) each have a test shown to fail without the fix.
+- **The functional test has never run on a real chip** ([hardware-owners.md](hardware-owners.md)).
+- **PyPy** was not rerun on 2026-12-22; `f25d562`'s commit message records 1,028 passed on PyPy
+  (2026-12-07), and continuous integration runs the quick suite on PyPy 3.11 on every push.
+
+## Upstream and downstream
+
+Nothing is upstream of this repository: behaviour is defined here. Nothing is downstream: there
+is no m6800-rust, and no repository in the family depends on this one at a fixed commit
+(the family's own table lists it as built, with no board needing a port yet). Nothing is waiting
+to travel.
+
+## Branches
+
+`main` only, level with `origin/main` at `f25d562`. `docs-2026-12-22` is this documentation
+pass, local until it is reviewed.
+
+## Owed
+
+- The two **cite** items of [provenance.md](provenance.md): the BSD-3-Clause notice beside the
+  tables read out of MAME (`src/m6800_python/_undocumented.py`) and beside the MAME line
+  references in the example boards and two documents. Still owed on 2026-12-22.
+- SPDX headers: done for code, tests, scripts and workflows in `bd15987` (2026-12-02), except
+  `scripts/mame_trace.lua`, `scripts/williams_capture.lua` and `pyproject.toml`; the Markdown
+  files not touched on 2026-12-22 have none either.
+- A rerun of rung 5 on the current core (above).
+- A run with faults put in on purpose, to show what the checks can and cannot catch.
