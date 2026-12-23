@@ -67,6 +67,9 @@ HCF_OPCODES = frozenset({0x9D, 0xDD, 0xFD, 0xCD, 0xED})
 # m6801.cpp).  Handler, addressing mode and cycles for the ones MAME treats as
 # instructions; every other unassigned opcode is an "illegl" no-op of the
 # listed length costing XX = 4 cycles.
+#
+# The three MAME_ tables below are taken from those files: MAME, BSD-3-Clause,
+# copyright Aaron Giles.  The licence text is in NOTICE.md.
 MAME_AS_INSTRUCTION: dict[int, dict[int, tuple[str, str | None, int]]] = {
     6800: {
         0x21: ("brn", None, 4),

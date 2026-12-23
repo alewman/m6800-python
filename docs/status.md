@@ -75,9 +75,6 @@ pass, local until it is reviewed.
 
 ## Owed
 
-- The two **cite** items of [provenance.md](provenance.md): the BSD-3-Clause notice beside the
-  tables read out of MAME (`src/m6800_python/_undocumented.py`) and beside the MAME line
-  references in the example boards and two documents. Still owed on 2026-12-22.
 - SPDX headers: done for code, tests, scripts and workflows in `bd15987` (2026-12-02), except
   `scripts/mame_trace.lua`, `scripts/williams_capture.lua` and `pyproject.toml`; the Markdown
   files not touched on 2026-12-22 have none either.

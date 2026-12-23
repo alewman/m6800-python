@@ -146,4 +146,5 @@ Aaron Giles and Nathan Woods; Robbbert). sim68xx (GPL-2.0, Arne Riiber and Felix
 and Robert Baruch's n6800 (GPL-3.0) are only run, as separate programs; their source and the
 harnesses that drive them are GPL tools kept outside this repository. The functional test is
 this project's own, in the spirit of Klaus Dormann's 6502 test (shape only, no code).
-[docs/provenance.md](docs/provenance.md) has the full record and the notices it still owes.
+[NOTICE.md](NOTICE.md) carries MAME's notice and licence text;
+[docs/provenance.md](docs/provenance.md) has the full record.

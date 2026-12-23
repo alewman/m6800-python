@@ -466,7 +466,8 @@ seven, and CC goes `$C8 → $D0` — I set, the rest preserved.
   then checks the lines; `tap` always does, with the comment "TAP temporarily
   sets the I flag and blocks IRQ until the next opcode (if the next opcode is
   TAP, IRQ is blocked again)"; `sei` does neither
-  (`6800ops.hxx:80-92`, `135-144`, `146-151`). MAME 0.261 instead ran the
+  (`6800ops.hxx:80-92`, `135-144`, `146-151`; the comment is quoted from MAME,
+  BSD-3-Clause, copyright Aaron Giles, [NOTICE.md](../NOTICE.md)). MAME 0.261 instead ran the
   extra instruction for all three unconditionally — **this is the one part of
   the 6800 core that changed between those two releases**, so a document
   derived from the wrong tree gets it wrong. This project cites 0.285, the
