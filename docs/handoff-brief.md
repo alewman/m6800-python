@@ -1,4 +1,10 @@
+<!-- SPDX-License-Identifier: MIT -->
 # Handoff: build `m6800-python`, a pure-Python 6800-family core, from these documents
+
+> **History.** This is the brief the core was built from, written on 2026-09-12 before any core
+> code existed, kept as it was written. The core was built on 2026-09-18 and released as v0.2.0
+> on 2026-10-07. The current state is in the [README](../README.md), [status.md](status.md) and
+> [validation.md](validation.md); where they differ, they are right.
 
 ## Context you are inheriting
 

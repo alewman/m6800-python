@@ -1,11 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Handoff: polish `m6800-python` into a publishable reference core
 
-> **A historical document.** This is the polish brief as written on 2026-09-18, kept as it was;
-> its "Context" (local git only, 31 commits, HEAD `aa2ae4d`, 917 tests) is the state of that
-> day. Every item, the two stretch items included, is done (README, the status banner of
-> `69ab0bf`; v0.2.0 released 2026-10-07; the repository is public). For what the core is now,
-> read the [README](../README.md), [status.md](status.md) and [validation.md](validation.md).
+> **History.** This is the polish brief as written on 2026-09-18, kept as it was written; its
+> "Context" (local git only, 31 commits, HEAD `aa2ae4d`, 917 tests) is the state of that day.
+> Every item, the two stretch items included, is done (the status banner of `69ab0bf`; v0.2.0
+> released 2026-10-07; the repository is public). The current state is in the
+> [README](../README.md), [status.md](status.md) and [validation.md](validation.md); where they
+> differ, they are right.
 
 Written 2026-09-18 after a full review of the core against z80-python (the
 reference this family of cores follows). The core and its tooling are already
