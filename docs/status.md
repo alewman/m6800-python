@@ -29,6 +29,8 @@ traces and the ROM sets recorded earlier.
 | --- | --- | --- | --- |
 | Quick suite, no corpus | `python -m pytest -q` | 1,026 passed, 2 skipped (the corpus tests), 12 deselected (slow); 12 s | `f25d562`, 2026-12-22 |
 | Quick suite, corpus generated | `python -m pytest -q` | 1,028 passed, 12 deselected; 33 s | `f25d562`, 2026-12-22 |
+| Quick suite with the tests added on 2026-12-23, no corpus | `python -m pytest -q` | 1,047 passed, 2 skipped, 12 deselected, on CPython and on PyPy 3.11 | the commit that adds `scripts/seeded_faults.py`, 2026-12-23 |
+| Can the quick suite fail? 116 faults in a copy of the core | `python scripts/seeded_faults.py` | 116 of 116 caught. The first run caught 99; the 17 others are what `tests/test_seeded_fault_holes.py` was written for. One process, about 25 minutes on a busy machine | the same commit, 2026-12-23 |
 | Linters | `python -m ruff check .`; `python -m ruff format --check .` | clean; 84 files formatted | `f25d562`, 2026-12-22 |
 | 0. Read the manuals | `scripts/extract_manual_tables.py` | 197 + 220 opcodes extracted from Appendix A | 2026-09-18 (validation.md's record; no commit named) |
 | 1. Per-opcode tests from the manuals (DOC) | `python -m pytest -q` | in the quick suite: cycles, length and stated flags of every opcode; `*` flags against the Boolean formulae; all 1,024 `DAA` inputs. The record's own count was 847 tests on 2026-09-18 | `f25d562`, 2026-12-22 |
@@ -55,8 +57,8 @@ traces and the ROM sets recorded earlier.
   12 replays and the Williams board pass; the corpus comparison reproduces validation.md's
   numbers) and again on 2026-12-22 (above).
 - **The replays use traces recorded on 2026-09-18** from MAME 0.285; MAME was not run again.
-- **No run with faults put in on purpose exists.** Nothing here measures which wrong cores the
-  tests would let through. Two fixes (`33184d1`) each have a test shown to fail without the fix.
+- **Faults put in on purpose have only been judged by the quick suite.** What the corpus, the
+  replays and the boards would notice has not been measured, and 116 chosen faults are a sample.
 - **The functional test has never run on a real chip** ([hardware-owners.md](hardware-owners.md)).
 - **PyPy** was not rerun on 2026-12-22; `f25d562`'s commit message records 1,028 passed on PyPy
   (2026-12-07), and continuous integration runs the quick suite on PyPy 3.11 on every push.
@@ -79,4 +81,5 @@ pass, local until it is reviewed.
   `scripts/mame_trace.lua`, `scripts/williams_capture.lua` and `pyproject.toml`; the Markdown
   files not touched on 2026-12-22 have none either.
 - A rerun of rung 5 on the current core (above).
-- A run with faults put in on purpose, to show what the checks can and cannot catch.
+- A run of the corpus comparison and the replays against the faults of
+  `scripts/seeded_faults.py`: only the quick suite has been measured this way.
