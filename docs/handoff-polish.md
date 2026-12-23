@@ -6,7 +6,8 @@
 > Every item, the two stretch items included, is done (the status banner of `69ab0bf`; v0.2.0
 > released 2026-10-07; the repository is public). The current state is in the
 > [README](../README.md), [status.md](status.md) and [validation.md](validation.md); where they
-> differ, they are right.
+> differ, they are right. 2026-12-22: machine paths were replaced by neutral wording ("the
+> z80-python checkout"); nothing else changed.
 
 Written 2026-09-18 after a full review of the core against z80-python (the
 reference this family of cores follows). The core and its tooling are already
@@ -16,7 +17,7 @@ are the job; 7 and 8 are stretch goals, only after 1-6 are green.
 
 ## Context you are inheriting
 
-- Repository: `/data/emu/m6800-python`, local git only, no remote, 31 commits
+- Repository: the m6800-python checkout, local git only, no remote, 31 commits
   all dated 2026-09-18, HEAD `aa2ae4d`. Clean tree.
 - Venvs: `.venv` (CPython 3.14.4), `.venv-pypy` (PyPy 3.11); ruff at
   `~/.local/bin/ruff`. The package is **not** pip-installed in `.venv`; tests
@@ -26,7 +27,7 @@ are the job; 7 and 8 are stretch goals, only after 1-6 are green.
   `python -m pytest -m slow` replays the MAME traces and the Williams board
   (about a minute; needs the gitignored `mame-work/` traces and the ROM path
   named in README).
-- Reference project to copy shapes from: `/data/emu/z80-python` (public,
+- Reference project to copy shapes from: the z80-python checkout (public,
   `alewman/z80-python`). Read its `.github/workflows/ci.yml`,
   `.github/workflows/oracles.yml`, `CONTRIBUTING.md`, `docs/api-stability.md`,
   `CHANGELOG.md`, `src/z80_python/conformance.py`, `docs/conformance.md`,

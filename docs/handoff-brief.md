@@ -4,23 +4,24 @@
 > **History.** This is the brief the core was built from, written on 2026-09-12 before any core
 > code existed, kept as it was written. The core was built on 2026-09-18 and released as v0.2.0
 > on 2026-10-07. The current state is in the [README](../README.md), [status.md](status.md) and
-> [validation.md](validation.md); where they differ, they are right.
+> [validation.md](validation.md); where they differ, they are right. 2026-12-22: machine paths
+> were replaced by neutral wording ("the z80-python checkout"); nothing else changed.
 
 ## Context you are inheriting
 
-`/data/emu/m6800-python` holds **documents, oracle research, fetch and trace
+The m6800-python checkout holds **documents, oracle research, fetch and trace
 scripts, and no core code**. It was prepared on 2026-09-12 in the shape of the
 user's existing cores, which are the models for everything you write:
 
-- `z80-python` (`/data/emu/z80-python`, public): readable pure-Python Z80,
+- `z80-python` (the z80-python checkout, public): readable pure-Python Z80,
   host-owned memory, `step()` returns cycles, certified against
   SingleStepTests, ZEX and raxoft/z80test. Read its `docs/start-here.md`,
   `docs/validation.md`, `docs/conformance.md` and `src/z80_python/` for the
   code shape: instruction families as ordinary Python modules, explicit
   dispatch, one mnemonic per handler docstring, the hardware reason written as
   a comment on the line that encodes it.
-- `6502-python` (`/data/emu/6502-python`): the same contract in a smaller core.
-- `m6809-python` (`/data/emu/m6809-python`): the sibling prepared the same day.
+- `6502-python` (the 6502-python checkout): the same contract in a smaller core.
+- `m6809-python` (the m6809-python checkout): the sibling prepared the same day.
   **The 6809 is a different, binary-incompatible CPU** — read that repository
   for the *shape*, never for 6800 facts.
 
@@ -225,7 +226,7 @@ the section `docs/undocumented-behavior.md` is missing.
   `tests/programs/`, `reference/`, `*.trace`, `error.log`, `mame-work/`,
   `mame-home/`. ROMs are read in place from
   `$MAME_ROMPATH/`.
-- **Do not touch other directories under `/data/emu`.** Read them freely. The
+- **Do not touch other directories beside this checkout.** Read them freely. The
   repository has no remote; do not push unless the user asks.
 - **Do not quote `~/mame-master`.** It is MAME **0.261** and its
   6800 core differs from the installed 0.285 binary in exactly the places that
