@@ -18,7 +18,9 @@ steps through it in the debugger.
 
 **Tier: emulator-derived.**  The PIA model here is written from the MC6821's
 behaviour as MAME implements it (6821pia.cpp); only the parts this board uses
-are modelled.
+are modelled.  MAME's 6821pia.cpp is BSD-3-Clause, copyright Aaron Giles and
+Nathan Woods, and its midway/williams.cpp BSD-3-Clause, copyright Aaron Giles;
+the licence text is in NOTICE.md.
 """
 
 from __future__ import annotations

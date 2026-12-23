@@ -6,6 +6,15 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+- `scripts/seeded_faults.py`: 116 faults put into a copy of the core, one at a
+  time, judged by the quick suite. The first run found 17 that no test noticed;
+  `tests/test_seeded_fault_holes.py` now covers them. The core did not change.
+- `NOTICE.md`: MAME's BSD-3-Clause notice for the `undocumented="mame"` tables,
+  which were read out of its 6800 core, and for the files the example boards
+  and two documents cite. The licence and holders are named beside each. The
+  wheel carries the file.
+
 ## [0.2.0] — 2026-10-07
 
 All eight items of the post-launch polish brief (docs/handoff-polish.md) are

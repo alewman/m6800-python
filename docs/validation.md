@@ -281,7 +281,8 @@ on CPython 3.14.4.
 > a trapped opcode leaves the state untouched). Rungs 2, 3 and 4 were rerun then
 > (that commit's message) and again on 2026-12-22 at `f25d562`, with the same
 > results; the quick suite, which carries rungs 1 and 6, has grown from the 847
-> tests named below to 1,028. Rung 5 has not been rerun since this record.
+> tests named below to 1,028 (1,049 on 2026-12-23, with the tests written for
+> the holes `scripts/seeded_faults.py` found). Rung 5 has not been rerun since this record.
 > [status.md](status.md) has each row.
 
 **Rung 1 — the manuals (tier: datasheet, the judge).** `pytest` runs 847

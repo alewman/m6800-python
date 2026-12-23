@@ -85,12 +85,14 @@ A test is only as good as the place its expected answers came from, so each is n
 | The undocumented opcodes | two published measurements of real MC6800s (1977, 2019) | the code does what the articles report for eleven opcodes | the other unassigned opcodes; their cycle counts |
 | `validation/functional_test.asm`, a 6800 program that checks itself | the manuals' formulae | one case for each of 118 mnemonics passes on this core, and on sim68xx | anything about a real chip until someone runs it on one |
 
-Results: the quick suite is 1,028 tests (1,026 and 2 skipped before the corpus is generated).
-It, the corpus comparison, the five replays and the boards were rerun on 2026-12-22 at commit
-`f25d562` on CPython 3.14.4 and pass. The two extra emulators were last run on 2026-09-18,
-before two small fixes to the core (2026-10-04). No run with faults put in on purpose has been
-recorded, so nothing here measures what the tests would miss. [docs/status.md](docs/status.md)
-has every command, count, commit and date; [docs/validation.md](docs/validation.md) the detail.
+Results: the quick suite is 1,049 tests (1,047 and 2 skipped before the corpus is generated).
+It passes on CPython and PyPy (2026-12-23). The corpus comparison, the five replays and the
+boards were rerun on 2026-12-22 at commit `f25d562` on CPython 3.14.4 and pass. The two extra
+emulators were last run on 2026-09-18, before two small fixes to the core (2026-10-04). To see
+whether the tests can fail, `scripts/seeded_faults.py` puts 116 faults into a copy of the core,
+one at a time: the quick suite caught 99 at first and, with tests added for the other 17,
+catches all of them. [docs/status.md](docs/status.md) has every command, count, commit and
+date; [docs/validation.md](docs/validation.md) the detail.
 
 ```console
 python -m pytest -q                       # the quick suite, about 12 s
@@ -146,4 +148,5 @@ Aaron Giles and Nathan Woods; Robbbert). sim68xx (GPL-2.0, Arne Riiber and Felix
 and Robert Baruch's n6800 (GPL-3.0) are only run, as separate programs; their source and the
 harnesses that drive them are GPL tools kept outside this repository. The functional test is
 this project's own, in the spirit of Klaus Dormann's 6502 test (shape only, no code).
-[docs/provenance.md](docs/provenance.md) has the full record and the notices it still owes.
+[NOTICE.md](NOTICE.md) carries MAME's notice and licence text;
+[docs/provenance.md](docs/provenance.md) has the full record.

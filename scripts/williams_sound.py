@@ -23,8 +23,8 @@ Clear ``nvram/`` first: with Robotron's CMOS saved from an earlier run the game
 boots past its "press Advance" wait and the input schedule no longer lines up.
 
 **Tier: emulator-derived.**  The PIA model is williams_board.py's own, written
-from MAME's 6821pia.cpp.  The board's ``step()`` is the one the debugger drives
-(scripts/williams_debug.py), so this comparison vouches for that too.
+from MAME's 6821pia.cpp (BSD-3-Clause, NOTICE.md).  The board's ``step()`` is the
+one the debugger drives (scripts/williams_debug.py), so this comparison vouches for that too.
 """
 
 from __future__ import annotations

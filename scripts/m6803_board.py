@@ -39,7 +39,9 @@ register" clear sequence, and the counter-high-byte-write-sets-$FFF8 quirk
 are M6801RM's (bit layout, Appendix: Timer); the exact mechanics are pinned
 from MAME 0.285's reference/mame0285/m6801.cpp (``tcsr_r/w``, ``ch_r/w``,
 ``cl_r/w``, ``ocrh_r/w``, ``ocrl_r/w``, ``check_timer_event``,
-``check_irq2``), cited line by line in ``Timer``'s docstring.
+``check_irq2``), cited line by line in ``Timer``'s docstring. MAME's m6801.cpp
+is BSD-3-Clause, copyright Aaron Giles, and its pinball/by6803.cpp BSD-3-Clause,
+copyright Robbbert; the licence text is in NOTICE.md.
 
 **Tier: emulator-derived**, same as every other rung-3 replay -- agreement
 here is agreement with MAME on real code, not with silicon.

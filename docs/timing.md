@@ -17,7 +17,8 @@ of M68PRM Appendix A (MC6800) and M6801RM Appendix A (MC6801/6803). MAME's
 opcodes the manuals do not document, both MAME tables use a sentinel:
 `#define XX 4 // illegal opcode unknown cycle count`, under the comment
 "to prevent the possibility of MAME locking up, don't use 0 cycles here"
-(`m6800.cpp:248-249`, `m6801.cpp:133-134`). **That 4 is an invention, not a
+(`m6800.cpp:248-249`, `m6801.cpp:133-134`; both lines quoted from MAME,
+BSD-3-Clause, copyright Aaron Giles, [NOTICE.md](../NOTICE.md)). **That 4 is an invention, not a
 measurement** — and it was 5 in MAME 0.261 — see
 [undocumented-behavior.md](undocumented-behavior.md).
 
@@ -136,7 +137,8 @@ trace comparison is most sensitive to which MAME produced the trace.
 Williams's first- and second-generation arcade boards (Defender, Stargate,
 Robotron: 2084, Joust, Bubbles, Splat!, Sinistar, Blaster) pair a **MC6809E
 main CPU** with a **MC6808 sound CPU**. From MAME's driver, read on disk, not
-from memory:
+from memory (this quotation and the next: MAME, BSD-3-Clause, copyright Aaron
+Giles, [NOTICE.md](../NOTICE.md)):
 
 ```
 src/mame/midway/williams.cpp:1530  static constexpr XTAL MASTER_CLOCK = (XTAL(12'000'000));
