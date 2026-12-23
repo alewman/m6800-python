@@ -70,8 +70,8 @@ to travel.
 
 ## Branches
 
-`main` only, level with `origin/main` at `f25d562`. `docs-2026-12-22` is this documentation
-pass, local until it is reviewed.
+`main` only. Its code is `f25d562`'s; this documentation pass (2026-12-22) sits on top of it
+and changes documents only.
 
 ## Owed
 
