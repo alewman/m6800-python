@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: MIT -->
 # Disassembly
 
 `disassemble(reader, address, *, part=6800, undocumented="strict")` decodes one
@@ -29,10 +30,14 @@ opcode of both parts under all three policies that does not transfer control,
 running it on the core moves PC exactly `size` bytes (`tests/test_disasm.py`).
 
 It was also checked against MAME 0.285's own disassembler: every distinct ROM
-instruction in the five replayed traces — 4,172 of them across Drag Race,
-Knuckle Joe, Kid Niki, Bubble Bobble's MCU and Escape from the Lost World —
+instruction in four replayed traces of game code — 3,773 of them across Drag
+Race (820), Knuckle Joe (432), Kid Niki (569) and Escape from the Lost World
+(1,952), counted on 2026-12-22 at `f25d562` —
 decodes to the same mnemonic and operands (`tests/test_disasm_mame.py`, run with
-`pytest -m slow` where the traces exist). MAME spells a few mnemonics its own way
+`pytest -m slow` where the traces exist). Until 2026-12-07 the comparison also
+covered Bubble Bobble's MCU, 4,172 instructions over five traces; that ROM is
+firmware, which is run and observed but never disassembled, so its trace was
+withdrawn and the test no longer reads it. MAME spells a few mnemonics its own way
 (`lda` for `LDAA`, `cmpx` for `CPX`); those are mapped.
 
 ## Syntax

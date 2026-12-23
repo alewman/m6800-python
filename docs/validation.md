@@ -1,9 +1,12 @@
+<!-- SPDX-License-Identifier: MIT -->
 # Validation: the claim, the oracle inventory, and the record
 
 The core exists and all seven rungs pass; the measured record is in
 [The record so far](#the-record-so-far-2026-09-18), and this page keeps the
 inventory that planned it, because which oracles exist for this family (and
-which do not) is the reason the claim below is shaped as it is.
+which do not) is the reason the claim below is shaped as it is. The commit and
+date of each rung's latest run, and what has not been rerun, are in
+[status.md](status.md).
 
 ## The claim this project makes, and the one it cannot
 
@@ -22,7 +25,10 @@ It **cannot** claim "verified against real silicon", for a blunter reason than
 the 6809 project had: for the 6800 family there is **no hardware-captured
 corpus, no hardware-corrected self-checking program, and no bus-decoder
 project at all**. The evidence base is the manuals, one 1977 magazine article,
-one 2019 measurement of two opcodes, and emulators.
+one 2019 measurement of seven undocumented opcodes (two, as this was first
+written on 2026-09-12; the article was read on 2026-09-18,
+[below](#doc-tb-x86fr-2019--hardware-captured-seven-opcodes-read)), and
+emulators.
 
 ## Oracle tiers
 
@@ -32,7 +38,7 @@ oracle is a detector, never a judge. State the tier of every oracle.
 
 | Tier | Meaning | What exists for the 6800 family |
 | --- | --- | --- |
-| **hardware-captured** | expected values read off a real part's bus or registers | Doc TB's 2019 Universal Chip Analyzer measurement of **HCF (`$9D`, `$DD`) only**. Nothing else |
+| **hardware-captured** | expected values read off a real part's bus or registers | Doc TB's 2019 Universal Chip Analyzer measurement of **HCF (`$9D`, `$DD`) only**. Nothing else (as written 2026-09-12; read on 2026-09-18, the article covers seven undocumented opcodes, `$9D $DD $FD $CD $ED $14 $15`, and still no documented one) |
 | **hardware-corrected** | a self-checking program adjusted until a real part passed it | **nothing found** |
 | **emulator-derived** | values produced by another emulator | MAME 0.285 (traces here; a corpus a build session can generate), sim68xx, EXORsim, shdl6800 |
 | **datasheet** | the manufacturer's stated behaviour, "undefined" marked as undefined | M68PRM, MCSDD, M6801RM, APPS — **the judge, by default, for everything documented** |
@@ -269,6 +275,14 @@ reorder them; each one's failure is cheapest to diagnose before the next.
 
 All seven rungs pass. Every number below was produced by the command beside it,
 on CPython 3.14.4.
+
+> **Reruns since (2026-12-22).** This record names no commit. The core changed
+> twice after it, on 2026-10-04 (`33184d1`: `reset()` forgets the opcode history;
+> a trapped opcode leaves the state untouched). Rungs 2, 3 and 4 were rerun then
+> (that commit's message) and again on 2026-12-22 at `f25d562`, with the same
+> results; the quick suite, which carries rungs 1 and 6, has grown from the 847
+> tests named below to 1,028. Rung 5 has not been rerun since this record.
+> [status.md](status.md) has each row.
 
 **Rung 1 — the manuals (tier: datasheet, the judge).** `pytest` runs 847
 tests without the corpus (rungs 1 and 6), and 2 more for rung 2 when the corpus
@@ -578,7 +592,14 @@ test; agreement with sim68xx and n6800 is agreement with those emulators,
 exactly as rung 5 already states. It becomes this family's first
 **hardware-corrected** oracle only once an owner of real MEK6800D2, SWTPC or
 Altair 680 hardware actually runs it and reports what A and the final address
-were -- see the README's "Hardware owners" section for how.
+were -- see "Hardware owners" below for how.
+
+## Hardware owners
+
+How to run the functional test on a real board and what to report is in
+[hardware-owners.md](hardware-owners.md) (in the README until 2026-12-22). As of
+2026-12-22 no report from real hardware has been recorded, so the test remains
+manual-derived.
 
 ## Scope limits, stated now
 

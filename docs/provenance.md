@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: MIT -->
 # Provenance
 
 Audited 2026-11-13 (provenance audit, wave 1) at `258e684` on `main`, all branches, tags
@@ -77,3 +78,12 @@ and the path. Rung 5 was not rerun for the move; its recorded results stand as b
 
 - SPDX headers: 0 of 70 source files.
 - The **cite** items above.
+
+2026-12-22 (documentation pass, checked at `f25d562`): the SPDX headers were added in
+`bd15987` (2026-12-02) to every code, test, script and workflow file except
+`scripts/mame_trace.lua`, `scripts/williams_capture.lua` and `pyproject.toml`, which still
+have none. The **cite** items are still owed: no BSD-3-Clause notice stands beside the
+tables in `src/m6800_python/_undocumented.py`, beside the MAME line references in the
+example boards, or beside the quotes in `docs/timing.md` and `docs/start-here.md`. The
+README's credits name MAME's licence and copyright holders, which is not the notice the
+audit asks for. The summary table above still counts 4 **cite**.
