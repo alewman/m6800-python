@@ -1,4 +1,6 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: MIT AND BSD-3-Clause
+# MAME_AS_INSTRUCTION, MAME_ILLEGAL_LENGTH and MAME_ILLEGAL_CYCLES are from MAME's m6800.cpp
+# and m6801.cpp (BSD-3-Clause, Aaron Giles): notice in NOTICE.md.
 """What the core does with opcodes Motorola does not assign.
 
 Three policies, chosen per CPU with ``undocumented=``:
